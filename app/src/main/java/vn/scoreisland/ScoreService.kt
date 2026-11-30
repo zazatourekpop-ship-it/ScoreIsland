@@ -289,7 +289,7 @@ class ScoreService : Service() {
             .setOnlyAlertOnce(true)
             .setContentIntent(openApp())
         if (Build.VERSION.SDK_INT >= 36) {
-            b.setRequestPromotedOngoing(true)
+            b.addExtras(android.os.Bundle().apply { putBoolean("android.requestPromotedOngoing", true) })
             if (shortText != null) b.setShortCriticalText(shortText)
         }
         return b.build()
